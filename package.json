@@ -1,0 +1,50 @@
+{
+  "name": "convex-effect-test",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Convex-style embedded backend engine experiment, built on Effect v4 and MySQL.",
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*.ts",
+    "#test/*": "./test/*.ts"
+  },
+  "scripts": {
+    "prepare": "node scripts/effect-tsgo.ts",
+    "setup:effect": "node scripts/effect-tsgo.ts --force",
+    "verify:effect": "node scripts/effect-tsgo.ts --check",
+    "db:up": "docker compose up --wait mysql",
+    "db:down": "docker compose stop mysql",
+    "db:reset": "docker compose down --volumes && pnpm run db:up && pnpm run db:migrate",
+    "db:migrate": "node --env-file-if-exists=.env src/main.ts",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "typecheck": "tsc --noEmit",
+    "typecheck:watch": "tsc --noEmit --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fix": "pnpm run lint:fix && pnpm run format",
+    "check": "pnpm run verify:effect && pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.0.0-beta.101",
+    "@effect/sql-mysql2": "4.0.0-beta.101",
+    "effect": "4.0.0-beta.101"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.24.3",
+    "@effect/vitest": "4.0.0-beta.101",
+    "@types/node": "24.13.3",
+    "oxfmt": "0.60.0",
+    "oxlint": "1.75.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "typescript": "7.0.2",
+    "vite": "8.1.5",
+    "vitest": "4.1.10"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "packageManager": "pnpm@10.16.1"
+}
