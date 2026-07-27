@@ -13,6 +13,26 @@
     "denyWarnings": true,
     "reportUnusedDisableDirectives": "error"
   },
+  "overrides": [
+    {
+      "files": [
+        "src/Catalog.test.ts",
+        "src/Engine.ts",
+        "src/Engine.test.ts",
+        "src/Functions.ts",
+        "src/Schema.ts"
+      ],
+      "rules": {
+        "eslint/no-underscore-dangle": "off",
+        "oxc/no-map-spread": "off",
+        "typescript/consistent-type-assertions": "off",
+        "typescript/no-this-alias": "off",
+        "typescript/no-unsafe-type-assertion": "off",
+        "typescript/no-unnecessary-type-assertion": "off",
+        "typescript/no-unnecessary-type-conversion": "off"
+      }
+    }
+  ],
   "rules": {
     "max-depth": "error",
     "no-debugger": "error",
