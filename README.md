@@ -1,6 +1,32 @@
 # convex-effect-test
 
 A Convex-style embedded backend engine experiment, built on Effect v4 and MySQL.
+The design and acceptance criteria live in `PLAN.md`; the engine lives in
+`src/engine/`.
+
+## The engine
+
+Every successful mutation produces one change set; the journal stores those as
+immutable, totally ordered facts, and everything downstream — index
+maintenance, subscriptions — consumes them. Handlers are Effect programs of
+shape `(ctx, args) => Effect<A, E, never>`: the empty requirements channel is
+the determinism sandbox.
+
+| Module                | What it is                                                             |
+| --------------------- | ---------------------------------------------------------------------- |
+| `KeyEncoding.ts`      | Order-preserving byte encoding for index keys. Frozen by test vectors. |
+| `SchemaDef.ts`        | `defineSchema` / `collection` / `Id`, the implicit `by_id` index.      |
+| `Catalog.ts`          | Startup bootstrap: stable entity ids, refusal on changed definitions.  |
+| `Storage.ts`          | The four tables; scans, point reads, `applyChangeSet`, journal rows.   |
+| `Committer.ts`        | The serial committer: explicit `tx_id`, buffered writes, change sets.  |
+| `Functions.ts`        | `query` / `mutation` constructors and `defineApi` naming.              |
+| `Engine.ts`           | Query execution with read sets, journal tail, subscriptions, diffing.  |
+| `Conformance.test.ts` | The §6.2 MySQL conformance suite the storage design rests on.          |
+| `Engine.test.ts`      | Acceptance: range scans, write correctness, journal (§8.3–8.5).        |
+| `Reactivity.test.ts`  | Acceptance: subscription deltas, negative cases, `take` (§8.6–8.9).    |
+
+`src/engine/testkit.ts` holds the example schema and api from PLAN.md §3.3 and
+is the quickest way to see the surface in use.
 
 ## Getting started
 
