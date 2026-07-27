@@ -1,5 +1,10 @@
 # Migration conventions
 
+The engine's own tables — `catalog`, `journal`, `documents`, `index_entries` —
+follow §3.2 of `PLAN.md` verbatim rather than the conventions below. Their shape
+is part of the storage design and is quoted there as DDL, down to the plural
+names and the explicit `ROW_FORMAT`. The conventions apply to everything else.
+
 Files are named `<id>_<name>.ts` and are discovered from disk by
 `MysqlMigrator.fromFileSystem`. Each one default-exports an `Effect` that runs
 against the current `SqlClient`.
